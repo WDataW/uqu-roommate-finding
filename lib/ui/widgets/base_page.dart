@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:roommateapp/ui/styles.dart';
+import 'package:roommateapp/ui/widgets/main_heading.dart';
 
 class BasePage extends StatelessWidget {
   final Widget child;
-  const BasePage({super.key, required this.child});
+  final String headingText;
+
+  const BasePage({super.key, required this.child, required this.headingText});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: DefaultTextStyle(
+          textAlign: TextAlign.right,
           style: TextStyle(
             color: Colors.black,
             fontSize: baseFontSize,
@@ -17,8 +21,13 @@ class BasePage extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 16),
-
-            child: child,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                MainHeading(text: headingText),
+                child,
+              ],
+            ),
           ),
         ),
       ),

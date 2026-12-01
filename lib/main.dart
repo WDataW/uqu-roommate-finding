@@ -7,5 +7,12 @@ Future<void> main() async {
   // WidgetsFlutterBinding.ensureInitialized();
   // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  runApp(const MaterialApp(home: BasePage(child: Text('Hello World'))));
+  runApp(
+    const MaterialApp(
+      home: BasePage(
+        headingText: 'الصفحة الأولى',
+        child: Text('هلا هلا السلام عليكم'),
+      ),
+    ),
+  );
 }
