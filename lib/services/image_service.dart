@@ -86,3 +86,11 @@ Uint8List resizeImage({required img.Image image, required int width}) {
   );
   return Uint8List.fromList(img.encodeJpg(newRes, quality: 85));
 }
+
+Future<String?> fetchThumbnailUrl({required String userId}) async {
+  final url = await FirebaseStorage.instance
+      .ref()
+      .child('images/$userId/thumbnail')
+      .getDownloadURL();
+  return url;
+}
