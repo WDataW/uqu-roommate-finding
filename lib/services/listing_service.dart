@@ -52,3 +52,11 @@ Future<String?> deleteListing({required String id}) async {
     return 'حدث خطأ، حاول مرة أخرى';
   }
 }
+
+Future<Listing?> fetchListing({required String id}) async {
+  final someListing = await FirebaseFirestore.instance
+      .collection('listings')
+      .doc(id)
+      .get();
+  return someListing.exists ? Listing.fromDoc(doc: someListing) : null;
+}
