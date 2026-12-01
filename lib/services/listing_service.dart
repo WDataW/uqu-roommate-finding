@@ -3,6 +3,11 @@ import 'package:roommateapp/models/Listing.dart';
 
 Future<String?> createListing({required Listing listing}) async {
   try {
+    final existingListing = await FirebaseFirestore.instance
+        .collection('listings')
+        .doc(listing.id)
+        .get();
+    if (existingListing.exists) return 'لديك إعلان بالفعل';
     await FirebaseFirestore.instance.collection('listings').doc(listing.id).set(
       {...listing.toMap(), 'createdAt': FieldValue.serverTimestamp()},
     );
