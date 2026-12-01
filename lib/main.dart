@@ -1,7 +1,36 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:roommateapp/firebase_options.dart';
+import 'package:roommateapp/models/listing.dart';
+import 'package:roommateapp/services/auth_service.dart';
+import 'package:roommateapp/services/listing_service.dart';
 
-void main() {
-  runApp(const MainApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // must come first
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final userid = FirebaseAuth.instance.currentUser!.uid;
+  final listing = Listing(
+    id: FirebaseAuth.instance.currentUser!.uid,
+    gender: 'male',
+    branch: 'abidiyah',
+    location: 'العوالي',
+    description: 'شقة قريبة من الجامعة',
+    thumbnailUrl: '',
+    imageUrls: [],
+    rentShare: 800,
+    rooms: 3,
+    bathrooms: 2,
+    currentRoommates: 1,
+    furnished: true,
+  );
+  await createListing(listing: listing);
+  final Listing? lst = await fetchListing(id: userid);
+  if (lst != null)
+    print(lst.toMap());
+  else
+    print('hello');
 }
 
 class MainApp extends StatelessWidget {

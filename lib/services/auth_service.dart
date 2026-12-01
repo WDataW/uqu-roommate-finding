@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:roommateapp/models/AppUser.dart';
+import 'package:roommateapp/models/app_user.dart';
 import 'package:roommateapp/services/user_service.dart';
 
 Future<String?> register({

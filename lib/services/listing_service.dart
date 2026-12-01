@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:roommateapp/models/Listing.dart';
+import 'package:roommateapp/models/listing.dart';
 
 Future<String?> createListing({required Listing listing}) async {
   try {
@@ -54,9 +54,9 @@ Future<String?> deleteListing({required String id}) async {
 }
 
 Future<Listing?> fetchListing({required String id}) async {
-  final someListing = await FirebaseFirestore.instance
+  final listingDoc = await FirebaseFirestore.instance
       .collection('listings')
       .doc(id)
       .get();
-  return someListing.exists ? Listing.fromDoc(doc: someListing) : null;
+  return listingDoc.exists ? Listing.fromDoc(doc: listingDoc) : null;
 }

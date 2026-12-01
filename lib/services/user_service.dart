@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:roommateapp/models/AppUser.dart';
+import 'package:roommateapp/models/app_user.dart';
 
 Future<String?> createUser(AppUser user) async {
   try {
@@ -35,4 +35,12 @@ Future<String?> updateUser(AppUser user) async {
   } catch (_) {
     return 'حدث خطأ، حاول مرة أخرى';
   }
+}
+
+Future<AppUser?> fetchUser({required String id}) async {
+  final userDoc = await FirebaseFirestore.instance
+      .collection('users')
+      .doc(id)
+      .get();
+  return userDoc.exists ? AppUser.fromDoc(doc: userDoc) : null;
 }
