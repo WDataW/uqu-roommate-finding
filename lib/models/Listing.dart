@@ -1,8 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Listing {
-  final String id, gender, branch, location, description, thumbnailUrl;
-  final List<String> imageUrls;
+  final String id, gender, branch, location, description;
   final int rentShare, rooms, bathrooms, currentRoommates;
   final bool furnished;
   final DateTime? createdAt;
@@ -13,7 +12,6 @@ class Listing {
     required this.branch,
     required this.location,
     required this.description,
-    this.imageUrls = const [],
     required this.rentShare,
     required this.rooms,
     required this.bathrooms,
