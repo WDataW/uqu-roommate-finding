@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,7 +9,13 @@ import 'firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const MaterialApp(home: TestPage()));
+
+  final imageUrl = await fetchImageUrl(
+    userId: FirebaseAuth.instance.currentUser!.uid,
+    slot: 0,
+  );
+  print(imageUrl);
+  // runApp(const MaterialApp(home: TestPage()));
 }
 
 class TestPage extends StatelessWidget {

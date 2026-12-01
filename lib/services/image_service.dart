@@ -19,3 +19,14 @@ Future<String?> uploadImage({required XFile file, required int slot}) async {
     return 'حدث خطأ، حاول مرة أخرى';
   }
 }
+
+Future<String?> fetchImageUrl({
+  required String userId,
+  required int slot,
+}) async {
+  final url = await FirebaseStorage.instance
+      .ref()
+      .child('images/$userId/$slot')
+      .getDownloadURL();
+  return url;
+}
