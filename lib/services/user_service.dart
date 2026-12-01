@@ -24,7 +24,7 @@ Future<String?> updateUser(AppUser user) async {
     await FirebaseFirestore.instance
         .collection('users')
         .doc(user.id)
-        .set(user.toMap());
+        .update(user.toMap());
     return null;
   } on FirebaseException catch (e) {
     return switch (e.code) {

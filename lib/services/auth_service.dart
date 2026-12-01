@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:roommateapp/models/AppUser.dart';
 import 'package:roommateapp/services/user_service.dart';
 
-Future<String?> signUp({
+Future<String?> register({
   required String emailAddress,
   required String password,
   required String name,
