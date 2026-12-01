@@ -41,3 +41,14 @@ Future<String?> updateListing({required Listing listing}) async {
     return 'حدث خطأ، حاول مرة أخرى';
   }
 }
+
+Future<String?> deleteListing({required String id}) async {
+  try {
+    await FirebaseFirestore.instance.collection('listings').doc(id).delete();
+    return null;
+  } on FirebaseException catch (e) {
+    return 'تعذر حذف الإعلان';
+  } catch (_) {
+    return 'حدث خطأ، حاول مرة أخرى';
+  }
+}
