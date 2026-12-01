@@ -10,12 +10,12 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  final imageUrl = await fetchImageUrl(
-    userId: FirebaseAuth.instance.currentUser!.uid,
-    slot: 0,
-  );
-  print(imageUrl);
-  // runApp(const MaterialApp(home: TestPage()));
+  // final imageUrl = await fetchImageUrl(
+  //   userId: FirebaseAuth.instance.currentUser!.uid,
+  //   slot: 0,
+  // );
+  // print(imageUrl);
+  runApp(const MaterialApp(home: TestPage()));
 }
 
 class TestPage extends StatelessWidget {
@@ -33,7 +33,7 @@ class TestPage extends StatelessWidget {
             );
             if (file == null) return;
 
-            final error = await uploadImage(file: file, slot: 0);
+            final error = await uploadThumbnail(file: file);
 
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(error ?? 'Uploaded')));
