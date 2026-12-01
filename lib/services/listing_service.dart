@@ -17,3 +17,22 @@ Future<String?> createListing({required Listing listing}) async {
     return 'حدث خطأ، حاول مرة أخرى';
   }
 }
+
+Future<String?> updateListing({required Listing listing}) async {
+  try {
+    await FirebaseFirestore.instance
+        .collection('listings')
+        .doc(listing.id)
+        .update(listing.toMap());
+    return null;
+  } on FirebaseException catch (e) {
+    return switch (e.code) {
+      'permission-denied' => 'ليس لديك صلاحية',
+      'not-found' => 'الإعلان غير موجود',
+      'unavailable' => 'تحقق من اتصالك بالإنترنت',
+      _ => 'تعذر تعديل الإعلان',
+    };
+  } catch (_) {
+    return 'حدث خطأ، حاول مرة أخرى';
+  }
+}
