@@ -1,0 +1,19 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:roommateapp/models/Listing.dart';
+
+Future<String?> createListing({required Listing listing}) async {
+  try {
+    await FirebaseFirestore.instance.collection('listings').doc(listing.id).set(
+      {...listing.toMap(), 'createdAt': FieldValue.serverTimestamp()},
+    );
+    return null;
+  } on FirebaseException catch (e) {
+    return switch (e.code) {
+      'permission-denied' => 'ليس لديك صلاحية',
+      'unavailable' => 'تحقق من اتصالك بالإنترنت',
+      _ => 'تعذر حفظ الإعلان',
+    };
+  } catch (_) {
+    return 'حدث خطأ، حاول مرة أخرى';
+  }
+}

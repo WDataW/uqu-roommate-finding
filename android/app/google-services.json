@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "798248682001",
+    "project_id": "roommateapp-f0230",
+    "storage_bucket": "roommateapp-f0230.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:798248682001:android:5c840a1ddf9ad260bb67b0",
+        "android_client_info": {
+          "package_name": "com.example.roommateapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNpWFBxa5B_HfKQtaeNm-9xHB51IgJT-8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
