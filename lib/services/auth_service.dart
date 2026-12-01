@@ -55,3 +55,12 @@ Future<String?> logIn(String emailAddress, String password) async {
     return 'حدث خطأ، حاول مرة أخرى';
   }
 }
+
+Future<String?> logOut() async {
+  try {
+    await FirebaseAuth.instance.signOut();
+    return null;
+  } catch (_) {
+    return 'تعذر تسجيل الخروج';
+  }
+}
