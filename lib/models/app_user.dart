@@ -14,4 +14,6 @@ class AppUser {
     final docMap = doc.data()!;
     return AppUser(id: doc.id, name: docMap['name'], phone: docMap['phone']);
   }
+  @override
+  String toString() => 'User(id:${id}, location:${name}, phone:${phone})';
 }

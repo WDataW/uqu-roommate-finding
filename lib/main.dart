@@ -6,6 +6,7 @@ import 'package:roommateapp/firebase_options.dart';
 import 'package:roommateapp/models/listing.dart';
 import 'package:roommateapp/services/auth_service.dart';
 import 'package:roommateapp/services/listing_service.dart';
+import 'package:roommateapp/services/user_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized(); // must come first
@@ -27,8 +28,11 @@ Future<void> main() async {
   //   furnished: true,
   // );
   // await createListing(listing: listing);
-  final listings = await fetchListings(gender: 'male', branch: 'abidiyah');
-  print(listings);
+  // final listings = await fetchListings(gender: 'male', branch: 'abidiyah');
+  // print(listings);
+
+  final user = await fetchUser(id: 'b5pnLXddNrSowF9AX5bD5gDF9qH2');
+  print(user);
 }
 
 class MainApp extends StatelessWidget {
