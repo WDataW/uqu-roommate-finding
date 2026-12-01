@@ -10,27 +10,25 @@ import 'package:roommateapp/services/listing_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized(); // must come first
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  final userid = FirebaseAuth.instance.currentUser!.uid;
-  final listing = Listing(
-    id: FirebaseAuth.instance.currentUser!.uid,
-    gender: 'male',
-    branch: 'abidiyah',
-    location: 'العوالي',
-    description: 'شقة قريبة من الجامعة',
-    thumbnailUrl: '',
-    imageUrls: [],
-    rentShare: 800,
-    rooms: 3,
-    bathrooms: 2,
-    currentRoommates: 1,
-    furnished: true,
-  );
-  await createListing(listing: listing);
-  final Listing? lst = await fetchListing(id: userid);
-  if (lst != null)
-    print(lst.toMap());
-  else
-    print('hello');
+
+  // final userid = FirebaseAuth.instance.currentUser!.uid;
+  // final listing = Listing(
+  //   id: FirebaseAuth.instance.currentUser!.uid,
+  //   gender: 'male',
+  //   branch: 'abidiyah',
+  //   location: 'العوالي',
+  //   description: 'شقة قريبة من الجامعة',
+  //   thumbnailUrl: '',
+  //   imageUrls: [],
+  //   rentShare: 800,
+  //   rooms: 3,
+  //   bathrooms: 2,
+  //   currentRoommates: 1,
+  //   furnished: true,
+  // );
+  // await createListing(listing: listing);
+  final listings = await fetchListings(gender: 'male', branch: 'abidiyah');
+  print(listings);
 }
 
 class MainApp extends StatelessWidget {

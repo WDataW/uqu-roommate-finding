@@ -60,3 +60,22 @@ Future<Listing?> fetchListing({required String id}) async {
       .get();
   return listingDoc.exists ? Listing.fromDoc(doc: listingDoc) : null;
 }
+
+Future<List<Listing>> fetchListings({
+  required String gender,
+  required String branch,
+}) async {
+  final listingSnapshot = await FirebaseFirestore.instance
+      .collection('listings')
+      .where('gender', isEqualTo: gender)
+      .where('branch', isEqualTo: branch)
+      .orderBy('createdAt', descending: true)
+      .limit(20)
+      .get();
+
+  final listings = <Listing>[];
+  for (final doc in listingSnapshot.docs) {
+    listings.add(Listing.fromDoc(doc: doc));
+  }
+  return listings;
+}

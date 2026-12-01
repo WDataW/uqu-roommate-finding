@@ -59,4 +59,7 @@ class Listing {
       createdAt: (docMap['createdAt'] as Timestamp?)?.toDate(),
     );
   }
+
+  @override
+  String toString() => 'Listing(id: $id, ${toMap()})';
 }
