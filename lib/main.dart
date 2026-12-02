@@ -11,7 +11,7 @@ Future<void> main() async {
     const MaterialApp(
       home: BasePage(
         headingText: 'الصفحة الأولى',
-        child: Text('هلا هلا السلام عليكم'),
+        child: Column(),
       ),
     ),
   );
