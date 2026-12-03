@@ -1,7 +1,14 @@
 // base styles used everywhere consistently
+import 'package:flutter/material.dart';
 
+// font sizes and paddings
 const baseFontSize = 16.0;
 const headingFontSize = baseFontSize * 2;
 const smallPadding = baseFontSize / 2;
 const mediumPadding = baseFontSize;
 const largePadding = baseFontSize * 2;
+
+// colors
+const primaryColor = Color(0xFF1E6B34); 
+const borderColor = Color(0xFFE3E6EA);  
+const textColor = Color(0xFF1F2328);   
