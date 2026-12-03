@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-
 import '../styles.dart';
-
 
 class LabeledInput extends StatefulWidget {
   const LabeledInput({
@@ -20,19 +18,18 @@ class LabeledInput extends StatefulWidget {
         );
 
   final String label;
-  final String type; 
-  final TextEditingController? controller; 
+  final String type;
+  final TextEditingController? controller;
 
   @override
   State<LabeledInput> createState() => _LabeledInputState();
 }
 
 class _LabeledInputState extends State<LabeledInput> {
-  bool _obscured = true; 
+  bool _obscured = true;
 
   bool get _isPassword => widget.type == 'password';
 
-  // نوع الكيبورد
   TextInputType get _keyboardType => switch (widget.type) {
         'emailAddress' => TextInputType.emailAddress,
         'password' => TextInputType.visiblePassword,
@@ -40,7 +37,6 @@ class _LabeledInputState extends State<LabeledInput> {
         _ => TextInputType.name,
       };
 
-  // الأيقونة
   IconData get _icon => switch (widget.type) {
         'emailAddress' => Icons.mail_outline,
         'password' => Icons.lock_outline,
@@ -48,16 +44,13 @@ class _LabeledInputState extends State<LabeledInput> {
         _ => Icons.person_outline,
       };
 
-  
   TextDirection? get _textDirection =>
       widget.type == 'name' ? null : TextDirection.ltr;
 
- 
   List<TextInputFormatter> get _formatters => widget.type == 'phoneNumber'
       ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9+]'))]
       : [];
 
-  
   String? _validate(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return 'هذا الحقل مطلوب';
@@ -86,7 +79,6 @@ class _LabeledInputState extends State<LabeledInput> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        
         Text(
           widget.label,
           style: const TextStyle(
@@ -96,8 +88,6 @@ class _LabeledInputState extends State<LabeledInput> {
           ),
         ),
         const SizedBox(height: smallPadding),
-
-       
         TextFormField(
           controller: widget.controller,
           keyboardType: _keyboardType,
