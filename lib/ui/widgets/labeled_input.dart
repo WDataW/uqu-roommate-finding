@@ -10,12 +10,12 @@ class LabeledInput extends StatefulWidget {
     required this.type,
     this.controller,
   }) : assert(
-          type == 'emailAddress' ||
-              type == 'password' ||
-              type == 'name' ||
-              type == 'phoneNumber',
-          'type لازم يكون: emailAddress أو password أو name أو phoneNumber',
-        );
+         type == 'emailAddress' ||
+             type == 'password' ||
+             type == 'name' ||
+             type == 'phoneNumber',
+         'type لازم يكون: emailAddress أو password أو name أو phoneNumber',
+       );
 
   final String label;
   final String type;
@@ -31,18 +31,18 @@ class _LabeledInputState extends State<LabeledInput> {
   bool get _isPassword => widget.type == 'password';
 
   TextInputType get _keyboardType => switch (widget.type) {
-        'emailAddress' => TextInputType.emailAddress,
-        'password' => TextInputType.visiblePassword,
-        'phoneNumber' => TextInputType.phone,
-        _ => TextInputType.name,
-      };
+    'emailAddress' => TextInputType.emailAddress,
+    'password' => TextInputType.visiblePassword,
+    'phoneNumber' => TextInputType.phone,
+    _ => TextInputType.name,
+  };
 
   IconData get _icon => switch (widget.type) {
-        'emailAddress' => Icons.mail_outline,
-        'password' => Icons.lock_outline,
-        'phoneNumber' => Icons.phone_outlined,
-        _ => Icons.person_outline,
-      };
+    'emailAddress' => Icons.mail_outline,
+    'password' => Icons.lock_outline,
+    'phoneNumber' => Icons.phone_outlined,
+    _ => Icons.person_outline,
+  };
 
   TextDirection? get _textDirection =>
       widget.type == 'name' ? null : TextDirection.ltr;
@@ -69,9 +69,9 @@ class _LabeledInputState extends State<LabeledInput> {
   }
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: color),
-      );
+    borderRadius: BorderRadius.circular(mediumRadius),
+    borderSide: BorderSide(color: color),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +99,7 @@ class _LabeledInputState extends State<LabeledInput> {
           cursorColor: primaryColor,
           decoration: InputDecoration(
             filled: true,
-            fillColor: Colors.white,
+            fillColor: containerColor,
             contentPadding: const EdgeInsets.all(mediumPadding),
             prefixIcon: Icon(_icon, color: Colors.grey),
             suffixIcon: _isPassword
