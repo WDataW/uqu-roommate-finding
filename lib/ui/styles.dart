@@ -7,6 +7,7 @@ const headingFontSize = baseFontSize * 2;
 const smallPadding = baseFontSize / 2;
 const mediumPadding = baseFontSize;
 const largePadding = baseFontSize * 2;
+const mediumSpacing = 20.0;
 
 // border radius
 const smallRadius = 6.0;
