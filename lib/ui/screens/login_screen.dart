@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:roommateapp/services/auth_service.dart';
+import 'package:roommateapp/ui/styles.dart';
+import 'package:roommateapp/ui/widgets/base_page.dart';
+import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
+import 'package:roommateapp/ui/widgets/labeled_input.dart';
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key, this.onLogIn = logIn});
+
+  final Future<String?> Function(String emailAddress, String password) onLogIn;
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final error = await widget.onLogIn(
+      _emailController.text.trim(),
+      _passwordController.text,
+    );
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error ?? 'تم تسجيل الدخول بنجاح')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BasePage(
+      headingText: 'تسجيل الدخول',
+      child: Form(
+        key: _formKey,
+        child: Column(
+          spacing: mediumSpacing,
+          children: [
+            LabeledInput(
+              label: 'البريد الإلكتروني',
+              type: 'emailAddress',
+              controller: _emailController,
+            ),
+            LabeledInput(
+              label: 'كلمة المرور',
+              type: 'password',
+              controller: _passwordController,
+            ),
+            FullWidthButton.network(text: 'تسجيل الدخول', onTap: _submit),
+          ],
+        ),
+      ),
+    );
+  }
+}
