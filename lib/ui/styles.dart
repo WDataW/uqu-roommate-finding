@@ -8,7 +8,13 @@ const smallPadding = baseFontSize / 2;
 const mediumPadding = baseFontSize;
 const largePadding = baseFontSize * 2;
 
+// border radius
+const smallRadius = 6.0;
+const mediumRadius = 12.0;
+const largeRadius = 24.0;
+
 // colors
-const primaryColor = Color(0xFF1E6B34); 
-const borderColor = Color(0xFFE3E6EA);  
-const textColor = Color(0xFF1F2328);   
+const primaryColor = Color(0xFF1E6B34);
+const borderColor = Color(0xFFE3E6EA);
+const textColor = Color(0xFF1F2328);
+const containerColor = Colors.white;
