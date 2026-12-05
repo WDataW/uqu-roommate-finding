@@ -9,6 +9,9 @@ const mediumPadding = baseFontSize;
 const largePadding = baseFontSize * 2;
 const mediumSpacing = 20.0;
 
+// spacing between elements
+const mediumSpacing = 20.0;
+
 // border radius
 const smallRadius = 6.0;
 const mediumRadius = 12.0;
