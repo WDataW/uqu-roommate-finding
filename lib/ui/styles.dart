@@ -7,7 +7,6 @@ const headingFontSize = baseFontSize * 2;
 const smallPadding = baseFontSize / 2;
 const mediumPadding = baseFontSize;
 const largePadding = baseFontSize * 2;
-const mediumSpacing = 20.0;
 
 // spacing between elements
 const mediumSpacing = 20.0;
