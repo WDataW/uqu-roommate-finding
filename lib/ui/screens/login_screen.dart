@@ -1,9 +1,12 @@
+
 import 'package:flutter/material.dart';
+
 import 'package:roommateapp/services/auth_service.dart';
 import 'package:roommateapp/ui/styles.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
 import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
 import 'package:roommateapp/ui/widgets/labeled_input.dart';
+import 'package:roommateapp/ui/widgets/links.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, this.onLogIn = logIn});
@@ -33,6 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _emailController.text.trim(),
       _passwordController.text,
     );
+
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -59,7 +63,17 @@ class _LoginScreenState extends State<LoginScreen> {
               type: 'password',
               controller: _passwordController,
             ),
-            FullWidthButton.network(text: 'تسجيل الدخول', onTap: _submit),
+            FullWidthButton.network(
+              text: 'تسجيل الدخول',
+              onTap: _submit,
+            ),
+            AuthNavigationLink(
+              text: 'ليس لديك حساب؟',
+              linkText: 'إنشاء حساب جديد' ,
+              onTap: () {
+                Navigator.pushNamed(context, '/register');
+              },
+            ),
           ],
         ),
       ),
