@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:roommateapp/services/image_service.dart';
+import 'package:roommateapp/ui/screens/login_screen.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
 import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
 import 'package:roommateapp/ui/widgets/labeled_input.dart';
@@ -14,7 +15,7 @@ Future<void> main() async {
       theme: ThemeData(fontFamily: 'Tajawal'),
       initialRoute: '/test',
       routes: {
-        // '/login': (context) => const LoginScreen(),
+        '/login': (context) => const LoginScreen(),
         // '/register': (context) => const RegisterScreen(),
         '/test': (context) => BasePage(
           headingText: 'الصفحة الأولى',
