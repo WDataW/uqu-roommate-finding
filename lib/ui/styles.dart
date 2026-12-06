@@ -1,9 +1,12 @@
 // base styles used everywhere consistently
 import 'package:flutter/material.dart';
 
-// font sizes and paddings
+// font sizes
 const baseFontSize = 16.0;
-const headingFontSize = baseFontSize * 2;
+const secondaryHeadingFontSize = baseFontSize * 1.5;
+const headingFontSiz = baseFontSize * 2;
+
+// padding
 const smallPadding = baseFontSize / 2;
 const mediumPadding = baseFontSize;
 const largePadding = baseFontSize * 2;
@@ -11,7 +14,7 @@ const largePadding = baseFontSize * 2;
 // spacing between elements
 const mediumSpacing = 20.0;
 
-// border radius
+// border radius`
 const smallRadius = 6.0;
 const mediumRadius = 12.0;
 const largeRadius = 24.0;
