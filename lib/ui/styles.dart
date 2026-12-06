@@ -21,3 +21,4 @@ const primaryColor = Color(0xFF1E6B34);
 const borderColor = Color(0xFFE3E6EA);
 const textColor = Color(0xFF1F2328);
 const containerColor = Colors.white;
+const secondaryTextColor = Color(0xFF6B7280);

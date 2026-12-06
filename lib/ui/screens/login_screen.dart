@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:roommateapp/services/auth_service.dart';
@@ -39,9 +38,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (!mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(error ?? 'تم تسجيل الدخول بنجاح')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(error ?? 'تم تسجيل الدخول بنجاح')));
   }
 
   @override
@@ -63,13 +62,10 @@ class _LoginScreenState extends State<LoginScreen> {
               type: 'password',
               controller: _passwordController,
             ),
-            FullWidthButton.network(
-              text: 'تسجيل الدخول',
-              onTap: _submit,
-            ),
+            FullWidthButton.network(text: 'تسجيل الدخول', onTap: _submit),
             AuthNavigationLink(
               text: 'ليس لديك حساب؟',
-              linkText: 'إنشاء حساب جديد' ,
+              linkText: 'إنشاء حساب جديد',
               onTap: () {
                 Navigator.pushNamed(context, '/register');
               },
