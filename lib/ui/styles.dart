@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 // font sizes
 const baseFontSize = 16.0;
 const secondaryHeadingFontSize = baseFontSize * 1.5;
-const headingFontSiz = baseFontSize * 2;
+const headingFontSize = baseFontSize * 2;
 
 // padding
 const smallPadding = baseFontSize / 2;
@@ -25,3 +25,4 @@ const borderColor = Color(0xFFE3E6EA);
 const textColor = Color(0xFF1F2328);
 const containerColor = Colors.white;
 const secondaryTextColor = Color(0xFF6B7280);
+const pillColor = Color(0xFFDCF5E3);
