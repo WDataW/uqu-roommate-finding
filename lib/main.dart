@@ -7,6 +7,7 @@ import 'package:roommateapp/ui/widgets/base_page.dart';
 import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
 import 'package:roommateapp/ui/widgets/labeled_input.dart';
 
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

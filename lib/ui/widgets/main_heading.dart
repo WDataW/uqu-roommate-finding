@@ -14,7 +14,7 @@ class MainHeading extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: headingFontSize,
+          //fontSize: headingFontSize,
           fontWeight: FontWeight.bold,
         ),
         textAlign: TextAlign.center,
