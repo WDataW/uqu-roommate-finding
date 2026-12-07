@@ -14,7 +14,6 @@ import 'package:roommateapp/ui/widgets/labeled_input.dart';
 import 'package:roommateapp/ui/widgets/network_image_box.dart';
 import 'package:roommateapp/ui/widgets/pill.dart';
 
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
