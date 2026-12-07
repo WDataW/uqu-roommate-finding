@@ -4,6 +4,7 @@ import 'package:roommateapp/firebase_options.dart';
 import 'package:roommateapp/ui/screens/register_screen.dart';
 import 'package:roommateapp/ui/screens/login_screen.dart';
 import 'package:roommateapp/ui/widgets/app_container.dart';
+import 'package:roommateapp/ui/widgets/app_page.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
 import 'package:roommateapp/ui/widgets/circled_icon.dart';
 import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
@@ -20,10 +21,16 @@ Future<void> main() async {
   runApp(
     MaterialApp(
       theme: ThemeData(fontFamily: 'Tajawal'),
-      initialRoute: '/test',
+      initialRoute: '/home/testapp',
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
+        '/home/testapp': (context) =>
+            AppPage(headingText: "صفحة تطبيق", child: Text("")),
+        '/home': (context) => AppPage(headingText: "الرئيسية", child: Text("")),
+        // '/home': (context) => MyListingScreen(),
+        // '/listings': (context) =>const ListingsSearch(),
+        // '/profile': (context) =>const ProfileScreen(),
         '/test': (context) => BasePage(
           headingText: 'الصفحة الأولى',
           child: AppContainer(
