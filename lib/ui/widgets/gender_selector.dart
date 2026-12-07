@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:roommateapp/ui/styles.dart';
 
@@ -23,10 +22,7 @@ class GenderSelector extends StatelessWidget {
       ),
       child: Row(
         textDirection: TextDirection.rtl,
-        children: [
-          _buildOption('ذكور'),
-          _buildOption('إناث'),
-        ],
+        children: [_buildOption('ذكور'), _buildOption('إناث')],
       ),
     );
   }

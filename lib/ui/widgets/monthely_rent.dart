@@ -1,12 +1,9 @@
-
 import 'package:flutter/material.dart';
 import 'package:roommateapp/ui/styles.dart';
+import 'package:roommateapp/ui/widgets/secondary_text.dart';
 
 class MonthlyRent extends StatelessWidget {
-  const MonthlyRent({
-    super.key,
-    required this.price,
-  });
+  const MonthlyRent({super.key, required this.price});
 
   final String price;
 
@@ -20,7 +17,7 @@ class MonthlyRent extends StatelessWidget {
         Text(
           price,
           style: const TextStyle(
-            fontSize: 72,
+            fontSize: secondaryHeadingFontSize,
             fontWeight: FontWeight.bold,
             color: primaryColor,
           ),
@@ -28,10 +25,7 @@ class MonthlyRent extends StatelessWidget {
         const SizedBox(width: 12),
         const Text(
           'ريال / شهرياً',
-          style: TextStyle(
-            fontSize: 32,
-            color: secondaryTextColor,
-          ),
+          style: TextStyle(fontSize: baseFontSize, color: secondaryTextColor),
         ),
       ],
     );
