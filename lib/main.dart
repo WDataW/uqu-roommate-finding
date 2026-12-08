@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:roommateapp/firebase_options.dart';
+import 'package:roommateapp/services/alert_service.dart';
 import 'package:roommateapp/ui/screens/register_screen.dart';
 import 'package:roommateapp/ui/screens/login_screen.dart';
 import 'package:roommateapp/ui/widgets/app_container.dart';
@@ -23,8 +24,9 @@ Future<void> main() async {
 
   runApp(
     MaterialApp(
+      scaffoldMessengerKey: messengerKey,
       theme: ThemeData(fontFamily: 'Tajawal'),
-      initialRoute: '/test',
+      initialRoute: '/login',
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
