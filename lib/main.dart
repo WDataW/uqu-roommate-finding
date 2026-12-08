@@ -3,10 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:roommateapp/firebase_options.dart';
 import 'package:roommateapp/ui/screens/register_screen.dart';
 import 'package:roommateapp/ui/screens/login_screen.dart';
+import 'package:roommateapp/ui/widgets/app_container.dart';
+import 'package:roommateapp/ui/widgets/app_page.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
+import 'package:roommateapp/ui/widgets/circled_icon.dart';
 import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
+import 'package:roommateapp/ui/widgets/gender_selector.dart';
+import 'package:roommateapp/ui/widgets/icon_stat.dart';
+import 'package:roommateapp/ui/widgets/icon_text.dart';
 import 'package:roommateapp/ui/widgets/labeled_input.dart';
-
+import 'package:roommateapp/ui/widgets/location.dart';
+import 'package:roommateapp/ui/widgets/monthely_rent.dart';
+import 'package:roommateapp/ui/widgets/network_image_box.dart';
+import 'package:roommateapp/ui/widgets/pill.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,20 +24,26 @@ Future<void> main() async {
   runApp(
     MaterialApp(
       theme: ThemeData(fontFamily: 'Tajawal'),
-      initialRoute: '/login',
+      initialRoute: '/test',
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
+        '/home/testapp': (context) =>
+            AppPage(headingText: "صفحة تطبيق", child: Text("")),
+        '/home': (context) => AppPage(headingText: "الرئيسية", child: Text("")),
+        // '/home': (context) => MyListingScreen(),
+        // '/listings': (context) =>const ListingsSearch(),
+        // '/profile': (context) =>const ProfileScreen(),
         '/test': (context) => BasePage(
           headingText: 'الصفحة الأولى',
           child: Column(
             spacing: 16,
             children: [
-              LabeledInput(label: 'كلمة السر', type: 'password'),
-              LabeledInput(label: 'البريد الإلكتروني', type: 'emailAddress'),
-              FullWidthButton.network(
-                text: 'تسجيل الدخول',
-                onTap: () async => print('hello'),
+              LocationInfo(location: 'steia'),
+              MonthlyRent(price: '550'),
+              GenderSelector(
+                selectedGender: 'ذكور',
+                onChanged: (context) => {print("hello")},
               ),
             ],
           ),

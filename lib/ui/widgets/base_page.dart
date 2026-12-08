@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:roommateapp/ui/styles.dart';
+import 'package:roommateapp/ui/widgets/app_heading.dart';
 import 'package:roommateapp/ui/widgets/main_heading.dart';
 
 class BasePage extends StatelessWidget {
@@ -24,7 +25,7 @@ class BasePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                MainHeading(text: headingText),
+                AppHeading(text: headingText),
                 child,
               ],
             ),
