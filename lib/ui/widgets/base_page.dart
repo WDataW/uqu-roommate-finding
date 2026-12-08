@@ -14,6 +14,7 @@ class BasePage extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        backgroundColor: Color(0xFFF7F8FB),
         body: SafeArea(
           child: DefaultTextStyle(
             textAlign: TextAlign.right,
@@ -22,22 +23,20 @@ class BasePage extends StatelessWidget {
               fontSize: baseFontSize,
               fontFamily: 'Tajawal',
             ),
-            child: Padding(
-              padding: EdgeInsetsGeometry.symmetric(
-                horizontal: 16,
-                vertical: 16,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppHeading(text: headingText),
-                  child,
-                ],
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.all(mediumPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AppHeading(text: headingText),
+                    child,
+                  ],
+                ),
               ),
             ),
           ),
         ),
-        backgroundColor: Color(0xFFF7F8FB),
       ),
     );
   }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:roommateapp/services/network_invoker.dart';
 import 'package:roommateapp/services/auth_service.dart';
 import 'package:roommateapp/ui/styles.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
@@ -31,16 +31,13 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final error = await widget.onLogIn(
-      _emailController.text.trim(),
-      _passwordController.text,
+    await invoke(
+      () => widget.onLogIn(
+        _emailController.text.trim(),
+        _passwordController.text,
+      ),
+      successMessage: 'تم تسجيل الدخول بنجاح',
     );
-
-    if (!mounted) return;
-
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(error ?? 'تم تسجيل الدخول بنجاح')));
   }
 
   @override
