@@ -14,16 +14,13 @@ class GenderSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 80,
+      height: 65,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: const Color(0xFFECEEF2),
         borderRadius: BorderRadius.circular(mediumRadius),
       ),
-      child: Row(
-        textDirection: TextDirection.rtl,
-        children: [_buildOption('ذكور'), _buildOption('إناث')],
-      ),
+      child: Row(children: [_buildOption('ذكور'), _buildOption('إناث')]),
     );
   }
 
@@ -43,7 +40,7 @@ class GenderSelector extends StatelessWidget {
           child: Text(
             gender,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: secondaryHeadingFontSize,
               fontWeight: FontWeight.bold,
               color: isSelected ? primaryColor : textColor,
             ),

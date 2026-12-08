@@ -1,12 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:roommateapp/ui/styles.dart';
 
 class MonthlyRent extends StatelessWidget {
-  const MonthlyRent({
-    super.key,
-    required this.price,
-  });
+  const MonthlyRent({super.key, required this.price});
 
   final String price;
 
@@ -14,7 +10,6 @@ class MonthlyRent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      textDirection: TextDirection.rtl,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
@@ -28,10 +23,7 @@ class MonthlyRent extends StatelessWidget {
         const SizedBox(width: 12),
         const Text(
           'ريال / شهرياً',
-          style: TextStyle(
-            fontSize: 32,
-            color: secondaryTextColor,
-          ),
+          style: TextStyle(fontSize: 32, color: secondaryTextColor),
         ),
       ],
     );

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:roommateapp/ui/styles.dart';
 
@@ -18,15 +17,8 @@ class AuthNavigationLink extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      textDirection: TextDirection.rtl,
       children: [
-        Text(
-          text,
-          style: const TextStyle(
-            fontSize: 14,
-            color: Colors.black87,
-          ),
-        ),
+        Text(text, style: const TextStyle(fontSize: 14, color: Colors.black87)),
         TextButton(
           style: TextButton.styleFrom(
             foregroundColor: primaryColor,
