@@ -26,3 +26,4 @@ const textColor = Color(0xFF1F2328);
 const containerColor = Colors.white;
 const secondaryTextColor = Color(0xFF6B7280);
 const pillColor = Color(0xFFDCF5E3);
+const dangerColor = Color(0xFFB3261E);

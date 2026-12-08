@@ -16,6 +16,7 @@ import 'package:roommateapp/ui/widgets/labeled_input.dart';
 import 'package:roommateapp/ui/widgets/monthely_rent.dart';
 import 'package:roommateapp/ui/widgets/network_image_box.dart';
 import 'package:roommateapp/ui/widgets/pill.dart';
+import 'package:roommateapp/ui/screens/profile_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,7 +25,7 @@ Future<void> main() async {
   runApp(
     MaterialApp(
       theme: ThemeData(fontFamily: 'Tajawal'),
-      initialRoute: '/test',
+      initialRoute: '/profile',
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
@@ -33,7 +34,7 @@ Future<void> main() async {
         '/home': (context) => AppPage(headingText: "الرئيسية", child: Text("")),
         // '/home': (context) => MyListingScreen(),
         // '/listings': (context) =>const ListingsSearch(),
-        // '/profile': (context) =>const ProfileScreen(),
+         '/profile': (context) =>const ProfileScreen(),
         '/test': (context) => BasePage(
           headingText: 'الصفحة الأولى',
           child: Column(
