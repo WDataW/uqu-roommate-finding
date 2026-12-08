@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:roommateapp/services/auth_service.dart';
@@ -31,9 +30,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     // Check password confirmation
     if (passwordController.text != confirmPasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('كلمتا المرور غير متطابقتين'),
-        ),
+        const SnackBar(content: Text('كلمتا المرور غير متطابقتين')),
       );
       return;
     }
@@ -47,13 +44,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (!mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          error ?? 'تم إنشاء الحساب بنجاح',
-        ),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(error ?? 'تم إنشاء الحساب بنجاح')));
   }
 
   @override
@@ -73,69 +66,66 @@ class _RegisterScreenState extends State<RegisterScreen> {
       headingText: 'تسجيل جديد',
       child: Expanded(
         child: SingleChildScrollView(
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  LabeledInput(
-                    label: 'الاسم الكامل',
-                    type: 'name',
-                    controller: nameController,
-                  ),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LabeledInput(
+                  label: 'الاسم الكامل',
+                  type: 'name',
+                  controller: nameController,
+                ),
 
-                  const SizedBox(height: mediumSpacing),
+                const SizedBox(height: mediumSpacing),
 
-                  LabeledInput(
-                    label: 'البريد الإلكتروني',
-                    type: 'emailAddress',
-                    controller: emailController,
-                  ),
+                LabeledInput(
+                  label: 'البريد الإلكتروني',
+                  type: 'emailAddress',
+                  controller: emailController,
+                ),
 
-                  const SizedBox(height: mediumSpacing),
+                const SizedBox(height: mediumSpacing),
 
-                  LabeledInput(
-                    label: 'كلمة المرور',
-                    type: 'password',
-                    controller: passwordController,
-                  ),
+                LabeledInput(
+                  label: 'كلمة المرور',
+                  type: 'password',
+                  controller: passwordController,
+                ),
 
-                  const SizedBox(height: mediumSpacing),
+                const SizedBox(height: mediumSpacing),
 
-                  LabeledInput(
-                    label: 'تأكيد كلمة المرور',
-                    type: 'password',
-                    controller: confirmPasswordController,
-                  ),
+                LabeledInput(
+                  label: 'تأكيد كلمة المرور',
+                  type: 'password',
+                  controller: confirmPasswordController,
+                ),
 
-                  const SizedBox(height: mediumSpacing),
+                const SizedBox(height: mediumSpacing),
 
-                  LabeledInput(
-                    label: 'رقم الجوال',
-                    type: 'phoneNumber',
-                    controller: phoneController,
-                  ),
+                LabeledInput(
+                  label: 'رقم الجوال',
+                  type: 'phoneNumber',
+                  controller: phoneController,
+                ),
 
-                  const SizedBox(height: mediumSpacing),
+                const SizedBox(height: mediumSpacing),
 
-                  FullWidthButton.network(
-                    text: 'تسجيل جديد',
-                    onTap: _handleRegister,
-                  ),
+                FullWidthButton.network(
+                  text: 'تسجيل جديد',
+                  onTap: _handleRegister,
+                ),
 
-                  const SizedBox(height: smallPadding),
+                const SizedBox(height: smallPadding),
 
-                  AuthNavigationLink(
-                    text: 'لديك حساب بالفعل؟',
-                    linkText: 'تسجيل الدخول',
-                    onTap: () {
-                      Navigator.pushNamed(context, '/login');
-                    },
-                  ),
-                ],
-              ),
+                AuthNavigationLink(
+                  text: 'لديك حساب بالفعل؟',
+                  linkText: 'تسجيل الدخول',
+                  onTap: () {
+                    Navigator.pushNamed(context, '/login');
+                  },
+                ),
+              ],
             ),
           ),
         ),

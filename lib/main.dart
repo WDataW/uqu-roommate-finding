@@ -9,10 +9,10 @@ import 'package:roommateapp/ui/widgets/base_page.dart';
 import 'package:roommateapp/ui/widgets/circled_icon.dart';
 import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
 import 'package:roommateapp/ui/widgets/gender_selector.dart';
+import 'package:roommateapp/ui/widgets/icon_double_text.dart';
 import 'package:roommateapp/ui/widgets/icon_stat.dart';
 import 'package:roommateapp/ui/widgets/icon_text.dart';
 import 'package:roommateapp/ui/widgets/labeled_input.dart';
-import 'package:roommateapp/ui/widgets/location.dart';
 import 'package:roommateapp/ui/widgets/monthely_rent.dart';
 import 'package:roommateapp/ui/widgets/network_image_box.dart';
 import 'package:roommateapp/ui/widgets/pill.dart';
@@ -39,7 +39,11 @@ Future<void> main() async {
           child: Column(
             spacing: 16,
             children: [
-              LocationInfo(location: 'steia'),
+              IconDoubleText(
+                icon: Icons.location_on_outlined,
+                title: 'الموقع',
+                value: 'العزيزية',
+              ),
               MonthlyRent(price: '550'),
               GenderSelector(
                 selectedGender: 'ذكور',

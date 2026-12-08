@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:roommateapp/ui/styles.dart';
 
-class IconInfo extends StatelessWidget {
-  const IconInfo({
+class IconDoubleText extends StatelessWidget {
+  const IconDoubleText({
     super.key,
     required this.icon,
     required this.title,
@@ -17,14 +17,9 @@ class IconInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      textDirection: TextDirection.rtl,
       spacing: smallPadding,
       children: [
-        Icon(
-          icon,
-          size: baseFontSize * 1.5,
-          color: primaryColor,
-        ),
+        Icon(icon, size: baseFontSize * 1.5, color: primaryColor),
         Text(
           title,
           style: const TextStyle(

@@ -11,7 +11,6 @@ class IconText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      textDirection: TextDirection.rtl,
       spacing: smallPadding / 2,
       children: [
         Icon(icon, size: baseFontSize * 1.25, color: secondaryTextColor),
@@ -19,7 +18,6 @@ class IconText extends StatelessWidget {
           child: Text(
             text,
             style: const TextStyle(fontSize: baseFontSize, color: textColor),
-            textDirection: TextDirection.rtl,
           ),
         ),
       ],

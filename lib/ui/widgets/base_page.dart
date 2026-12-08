@@ -11,28 +11,34 @@ class BasePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: DefaultTextStyle(
-          textAlign: TextAlign.right,
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: baseFontSize,
-            fontFamily: 'Tajawal',
-          ),
-          child: Padding(
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppHeading(text: headingText),
-                child,
-              ],
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: SafeArea(
+          child: DefaultTextStyle(
+            textAlign: TextAlign.right,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: baseFontSize,
+              fontFamily: 'Tajawal',
+            ),
+            child: Padding(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 16,
+                vertical: 16,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppHeading(text: headingText),
+                  child,
+                ],
+              ),
             ),
           ),
         ),
+        backgroundColor: Color(0xFFF7F8FB),
       ),
-      backgroundColor: Color(0xFFF7F8FB),
     );
   }
 }
