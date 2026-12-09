@@ -86,7 +86,7 @@ class ListingCard extends StatelessWidget {
             ],
           ),
           if (date != null)
-            SecondaryText(text: '${date.day}/${date.month}/${date.year}'),
+            SecondaryText(text: '${date.year}/${date.month}/${date.day}'),
         ],
       ),
     );

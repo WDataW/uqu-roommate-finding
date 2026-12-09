@@ -84,7 +84,7 @@ void main() {
     expect(find.text('1 حمام'), findsNWidgets(2));
     expect(find.text('النسيم'), findsNWidgets(2));
     expect(find.text('فرع العابدية'), findsNWidgets(2));
-    expect(find.text('12/8/2026'), findsNWidgets(2));
+    expect(find.text('2026/8/12'), findsNWidgets(2));
     expect(find.byType(Pill), findsOneWidget);
   });
 
