@@ -4,6 +4,7 @@ import 'package:roommateapp/firebase_options.dart';
 import 'package:roommateapp/services/alert_service.dart';
 import 'package:roommateapp/ui/screens/register_screen.dart';
 import 'package:roommateapp/ui/screens/login_screen.dart';
+import 'package:roommateapp/ui/screens/results_screen.dart';
 import 'package:roommateapp/ui/widgets/app_container.dart';
 import 'package:roommateapp/ui/widgets/app_page.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
@@ -27,6 +28,17 @@ Future<void> main() async {
       scaffoldMessengerKey: messengerKey,
       theme: ThemeData(fontFamily: 'Tajawal'),
       initialRoute: '/login',
+      // routes with query params like /listings/results?gender=...&branch=...
+      onGenerateRoute: (settings) {
+        final path = Uri.parse(settings.name ?? '').path;
+        if (path == '/listings/results') {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (context) => const ResultsScreen(),
+          );
+        }
+        return null;
+      },
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
