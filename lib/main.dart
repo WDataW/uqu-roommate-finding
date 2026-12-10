@@ -5,6 +5,7 @@ import 'package:roommateapp/services/alert_service.dart';
 import 'package:roommateapp/ui/screens/register_screen.dart';
 import 'package:roommateapp/ui/screens/login_screen.dart';
 import 'package:roommateapp/ui/screens/results_screen.dart';
+import 'package:roommateapp/ui/screens/search_screen.dart';
 import 'package:roommateapp/ui/widgets/app_container.dart';
 import 'package:roommateapp/ui/widgets/app_page.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
@@ -45,8 +46,8 @@ Future<void> main() async {
         '/home/testapp': (context) =>
             AppPage(headingText: "صفحة تطبيق", child: Text("")),
         '/home': (context) => AppPage(headingText: "الرئيسية", child: Text("")),
+        '/listings': (context) => const SearchScreen(),
         // '/home': (context) => MyListingScreen(),
-        // '/listings': (context) =>const ListingsSearch(),
         // '/profile': (context) =>const ProfileScreen(),
         '/test': (context) => BasePage(
           headingText: 'الصفحة الأولى',

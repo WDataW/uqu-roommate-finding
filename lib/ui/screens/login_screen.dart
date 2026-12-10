@@ -31,13 +31,20 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    await invoke(
-      () => widget.onLogIn(
+    var succeeded = false;
+
+    await invoke(() async {
+      final error = await widget.onLogIn(
         _emailController.text.trim(),
         _passwordController.text,
-      ),
-      successMessage: 'تم تسجيل الدخول بنجاح',
-    );
+      );
+      succeeded = error == null;
+      return error;
+    }, successMessage: 'تم تسجيل الدخول بنجاح');
+
+    if (!succeeded || !mounted) return;
+
+    Navigator.pushNamedAndRemoveUntil(context, '/listings', (route) => false);
   }
 
   @override

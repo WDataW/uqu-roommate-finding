@@ -32,15 +32,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    await invoke(
-      () => register(
+    var succeeded = false;
+
+    await invoke(() async {
+      final error = await register(
         emailAddress: emailController.text.trim(),
         password: passwordController.text,
         name: nameController.text.trim(),
         phone: phoneController.text.trim(),
-      ),
-      successMessage: 'تم إنشاء الحساب بنجاح',
-    );
+      );
+      succeeded = error == null;
+      return error;
+    }, successMessage: 'تم إنشاء الحساب بنجاح');
+
+    if (!succeeded || !mounted) return;
+
+    Navigator.pushNamedAndRemoveUntil(context, '/listings', (route) => false);
   }
 
   @override
