@@ -49,7 +49,7 @@ Future<void> main() async {
         '/home': (context) => AppPage(headingText: "الرئيسية", child: Text("")),
         '/listings': (context) => const SearchScreen(),
         // '/home': (context) => MyListingScreen(),
-        // '/profile': (context) =>const ProfileScreen(),
+        '/profile': (context) => const ProfileScreen(),
         '/test': (context) => BasePage(
           headingText: 'الصفحة الأولى',
           child: Column(

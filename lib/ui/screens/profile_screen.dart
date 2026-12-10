@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -106,9 +105,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!mounted) return;
 
     if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
       return;
     }
 
@@ -117,26 +115,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _isEditing = false;
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تم تحديث البيانات بنجاح')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('تم تحديث البيانات بنجاح')));
   }
 
   @override
   Widget build(BuildContext context) {
     return AppPage(
       headingText: 'الملف الشخصي',
-      child: Expanded(
-        child: _isLoading
-            ? const Center(
-                child: CircularProgressIndicator(
-                  color: primaryColor,
-                ),
-              )
-            : _loadError != null
-                ? Center(child: Text(_loadError!))
-                : _buildProfile(),
-      ),
+      child: _isLoading
+          ? const Center(child: CircularProgressIndicator(color: primaryColor))
+          : _loadError != null
+          ? Center(child: Text(_loadError!))
+          : _buildProfile(),
     );
   }
 
@@ -147,10 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           const Text(
             'معلومات حسابك وبيانات التواصل',
-            style: TextStyle(
-              fontSize: baseFontSize,
-              color: secondaryTextColor,
-            ),
+            style: TextStyle(fontSize: baseFontSize, color: secondaryTextColor),
           ),
 
           const SizedBox(height: mediumSpacing),
@@ -163,25 +151,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           const SizedBox(height: mediumSpacing),
 
-          if (_isEditing)
-            _buildEditForm()
-          else
-            _buildAccountInfo(),
+          if (_isEditing) _buildEditForm() else _buildAccountInfo(),
 
           const SizedBox(height: mediumSpacing),
 
           if (_isEditing) ...[
-            FullWidthButton.network(
-              text: 'حفظ التغييرات',
-              onTap: _saveChanges,
-            ),
+            FullWidthButton.network(text: 'حفظ التغييرات', onTap: _saveChanges),
 
             const SizedBox(height: smallPadding),
 
-            FullWidthButton.secondary(
-              text: 'إلغاء',
-              onTap: _cancelEditing,
-            ),
+            FullWidthButton.secondary(text: 'إلغاء', onTap: _cancelEditing),
           ] else ...[
             FullWidthButton.action(
               text: 'تعديل البيانات',
@@ -190,10 +169,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: smallPadding),
 
-            FullWidthButton.danger(
-              text: 'تسجيل الخروج',
-              onTap: null,
-            ),
+            FullWidthButton.danger(text: 'تسجيل الخروج', onTap: null),
           ],
         ],
       ),
@@ -203,17 +179,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildProfileHeader() {
     return AppContainer(
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
+          CircledIcon(icon: Icons.person_outline),
+          SizedBox(width: 25),
           Text(
             _user!.name,
+            textAlign: TextAlign.right,
             style: const TextStyle(
               fontSize: secondaryHeadingFontSize,
               fontWeight: FontWeight.bold,
               color: textColor,
             ),
           ),
-          CircledIcon(icon: Icons.person_outline),
         ],
       ),
     );
@@ -266,4 +244,3 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
-
