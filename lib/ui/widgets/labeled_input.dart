@@ -92,7 +92,9 @@ class _LabeledInputState extends State<LabeledInput> {
           controller: widget.controller,
           keyboardType: _keyboardType,
           textDirection: _textDirection,
-          textAlign: TextAlign.right,
+          textAlign: _isPassword || widget.type == 'emailAddress'
+              ? TextAlign.left
+              : TextAlign.start,
           inputFormatters: _formatters,
           obscureText: _isPassword && _obscured,
           validator: _validate,

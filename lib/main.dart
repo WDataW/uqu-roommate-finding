@@ -1,8 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:roommateapp/firebase_options.dart';
+import 'package:roommateapp/services/alert_service.dart';
 import 'package:roommateapp/ui/screens/register_screen.dart';
 import 'package:roommateapp/ui/screens/login_screen.dart';
+import 'package:roommateapp/ui/screens/results_screen.dart';
+import 'package:roommateapp/ui/screens/search_screen.dart';
 import 'package:roommateapp/ui/widgets/app_container.dart';
 import 'package:roommateapp/ui/widgets/app_page.dart';
 import 'package:roommateapp/ui/widgets/base_page.dart';
@@ -24,17 +27,29 @@ Future<void> main() async {
 
   runApp(
     MaterialApp(
+      scaffoldMessengerKey: messengerKey,
       theme: ThemeData(fontFamily: 'Tajawal'),
-      initialRoute: '/profile',
+      initialRoute: '/login',
+      // routes with query params like /listings/results?gender=...&branch=...
+      onGenerateRoute: (settings) {
+        final path = Uri.parse(settings.name ?? '').path;
+        if (path == '/listings/results') {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (context) => const ResultsScreen(),
+          );
+        }
+        return null;
+      },
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
         '/home/testapp': (context) =>
             AppPage(headingText: "صفحة تطبيق", child: Text("")),
         '/home': (context) => AppPage(headingText: "الرئيسية", child: Text("")),
+        '/listings': (context) => const SearchScreen(),
         // '/home': (context) => MyListingScreen(),
-        // '/listings': (context) =>const ListingsSearch(),
-         '/profile': (context) =>const ProfileScreen(),
+        // '/profile': (context) =>const ProfileScreen(),
         '/test': (context) => BasePage(
           headingText: 'الصفحة الأولى',
           child: Column(
