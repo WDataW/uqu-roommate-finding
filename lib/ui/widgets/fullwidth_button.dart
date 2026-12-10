@@ -1,3 +1,4 @@
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -9,26 +10,38 @@ class FullWidthButton extends StatefulWidget {
     required this.text,
     required this.onTap,
   }) : _isSecondary = false,
-       _isNetwork = false;
+       _isNetwork = false,
+       _isDanger = false;
 
   const FullWidthButton.secondary({
     super.key,
     required this.text,
     required this.onTap,
   }) : _isSecondary = true,
-       _isNetwork = false;
+       _isNetwork = false,
+       _isDanger = false;
+
+  const FullWidthButton.danger({
+    super.key,
+    required this.text,
+    required this.onTap,
+  }) : _isSecondary = true,
+       _isNetwork = false,
+       _isDanger = true;
 
   const FullWidthButton.network({
     super.key,
     required this.text,
     required Future<void> Function()? this.onTap,
   }) : _isSecondary = false,
-       _isNetwork = true;
+       _isNetwork = true,
+       _isDanger = false;
 
   final String text;
   final FutureOr<void> Function()? onTap;
   final bool _isSecondary;
   final bool _isNetwork;
+  final bool _isDanger;
 
   @override
   State<FullWidthButton> createState() => _FullWidthButtonState();
@@ -42,9 +55,11 @@ class _FullWidthButtonState extends State<FullWidthButton> {
       await widget.onTap!();
       return;
     }
+
     if (_loading) return;
 
     setState(() => _loading = true);
+
     try {
       await widget.onTap!();
     } finally {
@@ -54,8 +69,15 @@ class _FullWidthButtonState extends State<FullWidthButton> {
 
   @override
   Widget build(BuildContext context) {
-    final background = widget._isSecondary ? containerColor : primaryColor;
-    final foreground = widget._isSecondary ? Colors.black : containerColor;
+    final background = widget._isSecondary
+        ? containerColor
+        : primaryColor;
+
+    final foreground = widget._isDanger
+        ? dangerColor
+        : widget._isSecondary
+            ? Colors.black
+            : containerColor;
 
     return SizedBox(
       width: double.infinity,
@@ -64,13 +86,14 @@ class _FullWidthButtonState extends State<FullWidthButton> {
           backgroundColor: background,
           foregroundColor: foreground,
           padding: const EdgeInsets.all(mediumPadding),
-          // keep the color while loading instead of turning grey
           disabledBackgroundColor: _loading ? background : null,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(smallRadius),
           ),
         ),
-        onPressed: widget.onTap == null || _loading ? null : _handleTap,
+        onPressed: widget.onTap == null || _loading
+            ? null
+            : _handleTap,
         child: _loading
             ? SizedBox.square(
                 dimension: 20,
