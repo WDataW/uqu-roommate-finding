@@ -29,6 +29,14 @@ class FullWidthButton extends StatefulWidget {
        _isNetwork = false,
        _isDanger = true;
 
+  const FullWidthButton.dangerAction({
+    super.key,
+    required this.text,
+    required this.onTap,
+  }) : _isSecondary = false,
+       _isNetwork = false,
+       _isDanger = true;
+
   const FullWidthButton.network({
     super.key,
     required this.text,
@@ -71,13 +79,15 @@ class _FullWidthButtonState extends State<FullWidthButton> {
   Widget build(BuildContext context) {
     final background = widget._isSecondary
         ? containerColor
-        : primaryColor;
+        : widget._isDanger
+            ? dangerColor
+            : primaryColor;
 
-    final foreground = widget._isDanger
-        ? dangerColor
-        : widget._isSecondary
-            ? Colors.black
-            : containerColor;
+    final foreground = !widget._isSecondary
+        ? containerColor
+        : widget._isDanger
+            ? dangerColor
+            : Colors.black;
 
     return SizedBox(
       width: double.infinity,
