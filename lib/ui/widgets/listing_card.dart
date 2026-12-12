@@ -19,10 +19,12 @@ class ListingCard extends StatelessWidget {
     super.key,
     required this.listing,
     this.fetchImage = _fetchThumbnail,
+    this.onTap,
   });
 
   final Listing listing;
   final Future<String?> Function(String userId) fetchImage;
+  final VoidCallback? onTap;
 
   String get _branchName {
     final name = branches[listing.gender]?[listing.branch] ?? listing.branch;
@@ -32,62 +34,65 @@ class ListingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final date = listing.createdAt;
-
-    return AppContainer(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: mediumPadding,
-        children: [
-          FutureBuilder<String?>(
-            future: fetchImage(listing.id),
-            builder: (context, snapshot) {
-              final url = snapshot.data;
-              if (url != null) return NetworkImageBox(url: url);
-              return _ImagePlaceholder(
-                loading: snapshot.connectionState == ConnectionState.waiting,
-              );
-            },
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              MonthlyRent(price: '${listing.rentShare}'),
-              if (listing.furnished) const Pill(),
-            ],
-          ),
-          Wrap(
-            spacing: mediumPadding,
-            children: [
-              IconText(
-                icon: Icons.bed_outlined,
-                text: '${listing.rooms} ${listing.rooms == 1 ? 'غرفة' : 'غرف'}',
-              ),
-              IconText(
-                icon: Icons.bathtub_outlined,
-                text:
-                    '${listing.bathrooms} ${listing.bathrooms == 1 ? 'حمام' : 'حمامات'}',
-              ),
-            ],
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: smallPadding,
-            children: [
-              IconDoubleText(
-                icon: Icons.location_on_outlined,
-                title: 'الموقع',
-                value: listing.location,
-              ),
-              IconDoubleText(
-                icon: Icons.account_balance_outlined,
-                title: 'قريب من',
-                value: _branchName,
-              ),
-            ],
-          ),
-          if (date != null)
-            SecondaryText(text: '${date.year}/${date.month}/${date.day}'),
-        ],
+    return GestureDetector(
+      onTap: onTap,
+      child: AppContainer(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: mediumPadding,
+          children: [
+            FutureBuilder<String?>(
+              future: fetchImage(listing.id),
+              builder: (context, snapshot) {
+                final url = snapshot.data;
+                if (url != null) return NetworkImageBox(url: url);
+                return _ImagePlaceholder(
+                  loading: snapshot.connectionState == ConnectionState.waiting,
+                );
+              },
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MonthlyRent(price: '${listing.rentShare}'),
+                if (listing.furnished) const Pill(),
+              ],
+            ),
+            Wrap(
+              spacing: mediumPadding,
+              children: [
+                IconText(
+                  icon: Icons.bed_outlined,
+                  text:
+                      '${listing.rooms} ${listing.rooms == 1 ? 'غرفة' : 'غرف'}',
+                ),
+                IconText(
+                  icon: Icons.bathtub_outlined,
+                  text:
+                      '${listing.bathrooms} ${listing.bathrooms == 1 ? 'حمام' : 'حمامات'}',
+                ),
+              ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: smallPadding,
+              children: [
+                IconDoubleText(
+                  icon: Icons.location_on_outlined,
+                  title: 'الموقع',
+                  value: listing.location,
+                ),
+                IconDoubleText(
+                  icon: Icons.account_balance_outlined,
+                  title: 'قريب من',
+                  value: _branchName,
+                ),
+              ],
+            ),
+            if (date != null)
+              SecondaryText(text: '${date.year}/${date.month}/${date.day}'),
+          ],
+        ),
       ),
     );
   }

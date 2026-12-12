@@ -10,7 +10,7 @@ Future<String?> uploadImage({required XFile file, required int slot}) async {
   try {
     final userId = FirebaseAuth.instance.currentUser!.uid;
     final imageRef = FirebaseStorage.instance.ref().child(
-      'images/$userId/$slot',
+      'images/$userId/$slot.jpg',
     );
 
     // resize image to 1920px width and 85% quality for storage efficiency
@@ -33,7 +33,7 @@ Future<String?> fetchImageUrl({
 }) async {
   final url = await FirebaseStorage.instance
       .ref()
-      .child('images/$userId/$slot')
+      .child('images/$userId/$slot.jpg')
       .getDownloadURL();
   return url;
 }
@@ -46,14 +46,14 @@ Future<String?> uploadThumbnail({required XFile file}) async {
     await FirebaseStorage
         .instance // upload low res thumbnail
         .ref()
-        .child('images/$userId/thumbnail')
+        .child('images/$userId/thumbnail.jpg')
         .putData(
           imageVersions['low']!,
           SettableMetadata(contentType: 'image/jpeg'),
         );
     await FirebaseStorage.instance
         .ref()
-        .child('images/$userId/0') // slot 0 is reserved for thumbnail
+        .child('images/$userId/0.jpg') // slot 0 is reserved for thumbnail
         .putData(
           imageVersions['high']!,
           SettableMetadata(contentType: 'image/jpeg'),
@@ -90,7 +90,7 @@ Uint8List resizeImage({required img.Image image, required int width}) {
 Future<String?> fetchThumbnailUrl({required String userId}) async {
   final url = await FirebaseStorage.instance
       .ref()
-      .child('images/$userId/thumbnail')
+      .child('images/$userId/thumbnail.jpg')
       .getDownloadURL();
   return url;
 }

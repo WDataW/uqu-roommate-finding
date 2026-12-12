@@ -31,6 +31,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
   String? _branch;
   Future<List<Listing>>? _listings;
 
+  void _open(Listing listing) => Navigator.pushNamed(
+    context,
+    '/listing?id=${listing.id}',
+    arguments: listing,
+  );
   // reads ?gender=...&branch=... from the route once
   @override
   void didChangeDependencies() {
@@ -88,10 +93,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   children: [
                     for (final listing in listings)
                       widget.fetchImage == null
-                          ? ListingCard(listing: listing)
+                          ? ListingCard(
+                              listing: listing,
+                              onTap: () => _open(listing),
+                            )
                           : ListingCard(
                               listing: listing,
                               fetchImage: widget.fetchImage!,
+                              onTap: () => _open(listing),
                             ),
                   ],
                 );
