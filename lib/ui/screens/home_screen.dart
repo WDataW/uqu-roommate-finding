@@ -38,6 +38,16 @@ class _HomeScreenState extends State<HomeScreen> {
         : fetchListing(id: userId);
   }
 
+  // opens the listing form; reloads if the user saved
+  Future<void> _openForm([Listing? listing]) async {
+    final saved = await Navigator.pushNamed(
+      context,
+      '/home/listing-form',
+      arguments: listing,
+    );
+    if (saved == true && mounted) setState(() => _listing = _load());
+  }
+
   Future<void> _delete(Listing listing) async {
     // deletion TODO POPUP
     // reload so the "no listing yet" state shows
@@ -71,9 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (listing != null) {
       return MyListingView(
         listing: listing,
-        onEdit: () {
-          // TODO: Navigate to the edit listing screen.
-        },
+        onEdit: () => _openForm(listing),
         onDelete: () => _delete(listing),
       );
     }
@@ -101,9 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             FullWidthButton.action(
               text: 'إنشاء إعلان',
-              onTap: () {
-                // TODO: Navigate to the create listing screen.
-              },
+              onTap: () => _openForm(),
             ),
 
             const SizedBox(height: smallPadding),
