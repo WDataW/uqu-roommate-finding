@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -44,9 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Expanded(
               child: Center(
-                child: CircularProgressIndicator(
-                  color: primaryColor,
-                ),
+                child: CircularProgressIndicator(color: primaryColor),
               ),
             );
           }
@@ -69,53 +66,41 @@ class _HomeScreenState extends State<HomeScreen> {
           }
 
           // User does not have a listing
-          return Expanded(
-            child: Center(
-              child: AppContainer(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Center(
-                      child: CircledIcon(
-                        icon: Icons.home_outlined,
-                      ),
-                    ),
+          return Center(
+            child: AppContainer(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(child: CircledIcon(icon: Icons.home_outlined)),
 
-                    const SizedBox(height: mediumSpacing),
+                  const SizedBox(height: mediumSpacing),
 
-                    const SecondaryHeading(
-                      text: 'ليس لديك إعلان بعد',
-                    ),
+                  const SecondaryHeading(text: 'ليس لديك إعلان بعد'),
 
-                    const SizedBox(height: smallPadding),
+                  const SizedBox(height: smallPadding),
 
-                    const SecondaryText(
-                      text:
-                          'أضف تفاصيل سكنك للعثور على زميل من طلاب جامعة أم القرى',
-                    ),
+                  const SecondaryText(
+                    text: 'أضف تفاصيل سكنك للعثور على زميل من طلاب جامعة أم القرى',
+                  ),
 
-                    const SizedBox(height: largePadding),
+                  const SizedBox(height: largePadding),
 
-                    FullWidthButton.action(
-                      text: 'إنشاء إعلان',
-                      onTap: () {
-                        // TODO: Navigate to the create listing screen.
-                      },
-                    ),
+                  FullWidthButton.action(
+                    text: 'إنشاء إعلان',
+                    onTap: () {
+                      // TODO: Navigate to the create listing screen.
+                    },
+                  ),
 
-                    const SizedBox(height: smallPadding),
+                  const SizedBox(height: smallPadding),
 
-                    const Text(
-                      'إعلان واحد لكل مستخدم',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: secondaryTextColor,
-                      ),
-                    ),
-                  ],
-                ),
+                  const Text(
+                    'إعلان واحد لكل مستخدم',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: secondaryTextColor),
+                  ),
+                ],
               ),
             ),
           );
