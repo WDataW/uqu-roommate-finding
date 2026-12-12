@@ -41,19 +41,15 @@ class _HomeScreenState extends State<HomeScreen> {
         future: _listing,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Expanded(
-              child: Center(
-                child: CircularProgressIndicator(color: primaryColor),
-              ),
+            return const Center(
+              child: CircularProgressIndicator(color: primaryColor),
             );
           }
 
           if (snapshot.hasError) {
-            return const Expanded(
-              child: Center(
-                child: SecondaryText(
-                  text: 'تعذر تحميل بيانات السكن، حاول مرة أخرى',
-                ),
+            return const Center(
+              child: SecondaryText(
+                text: 'تعذر تحميل بيانات السكن، حاول مرة أخرى',
               ),
             );
           }
