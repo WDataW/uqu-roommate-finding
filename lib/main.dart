@@ -4,6 +4,7 @@ import 'package:roommateapp/firebase_options.dart';
 import 'package:roommateapp/services/alert_service.dart';
 import 'package:roommateapp/ui/screens/home_screen.dart';
 import 'package:roommateapp/ui/screens/listing_details_screen.dart';
+import 'package:roommateapp/ui/screens/listing_form_screen.dart';
 import 'package:roommateapp/ui/screens/register_screen.dart';
 import 'package:roommateapp/ui/screens/login_screen.dart';
 import 'package:roommateapp/ui/screens/results_screen.dart';
@@ -54,6 +55,8 @@ Future<void> main() async {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
         '/home': (context) => HomeScreen(),
+        // pass a Listing as the argument to edit it, nothing to create one
+        '/home/listing-form': (context) => const ListingFormScreen(),
         '/listings': (context) => const SearchScreen(),
         '/profile': (context) => const ProfileScreen(),
         '/test': (context) => BasePage(
