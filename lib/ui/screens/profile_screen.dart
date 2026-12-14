@@ -1,8 +1,10 @@
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'package:roommateapp/models/app_user.dart';
 import 'package:roommateapp/services/user_service.dart';
+import 'package:roommateapp/services/auth_service.dart';
 
 import 'package:roommateapp/ui/styles.dart';
 import 'package:roommateapp/ui/widgets/app_container.dart';
@@ -12,6 +14,7 @@ import 'package:roommateapp/ui/widgets/fullwidth_button.dart';
 import 'package:roommateapp/ui/widgets/icon_double_text.dart';
 import 'package:roommateapp/ui/widgets/labeled_input.dart';
 import 'package:roommateapp/ui/widgets/secondary_heading.dart';
+import 'package:roommateapp/ui/widgets/logout_popup.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -105,8 +108,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!mounted) return;
 
     if (error != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error)),
+      );
       return;
     }
 
@@ -115,8 +119,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _isEditing = false;
     });
 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('تم تحديث البيانات بنجاح')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تم تحديث البيانات بنجاح')),
+    );
+  }
+
+  // Show logout confirmation popup.
+  void _showLogoutPopup() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return LogoutPopup(
+          onConfirm: _confirmLogout,
+        );
+      },
+    );
+  }
+
+  // Log out only after confirmation.
+  Future<void> _confirmLogout() async {
+    final error = await logOut();
+
+    if (!mounted) return;
+
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error)),
+      );
+      return;
+    }
+
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      '/login',
+      (route) => false,
+    );
   }
 
   @override
@@ -124,10 +161,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return AppPage(
       headingText: 'الملف الشخصي',
       child: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: primaryColor))
+          ? const Center(
+              child: CircularProgressIndicator(color: primaryColor),
+            )
           : _loadError != null
-          ? Center(child: Text(_loadError!))
-          : _buildProfile(),
+              ? Center(child: Text(_loadError!))
+              : _buildProfile(),
     );
   }
 
@@ -138,7 +177,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           const Text(
             'معلومات حسابك وبيانات التواصل',
-            style: TextStyle(fontSize: baseFontSize, color: secondaryTextColor),
+            style: TextStyle(
+              fontSize: baseFontSize,
+              color: secondaryTextColor,
+            ),
           ),
 
           const SizedBox(height: mediumSpacing),
@@ -156,11 +198,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: mediumSpacing),
 
           if (_isEditing) ...[
-            FullWidthButton.network(text: 'حفظ التغييرات', onTap: _saveChanges),
+            FullWidthButton.network(
+              text: 'حفظ التغييرات',
+              onTap: _saveChanges,
+            ),
 
             const SizedBox(height: smallPadding),
 
-            FullWidthButton.secondary(text: 'إلغاء', onTap: _cancelEditing),
+            FullWidthButton.secondary(
+              text: 'إلغاء',
+              onTap: _cancelEditing,
+            ),
           ] else ...[
             FullWidthButton.action(
               text: 'تعديل البيانات',
@@ -169,7 +217,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: smallPadding),
 
-            FullWidthButton.danger(text: 'تسجيل الخروج', onTap: null),
+            FullWidthButton.danger(
+              text: 'تسجيل الخروج',
+              onTap: _showLogoutPopup,
+            ),
           ],
         ],
       ),
@@ -182,7 +233,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           CircledIcon(icon: Icons.person_outline),
-          SizedBox(width: 25),
+          const SizedBox(width: 25),
           Text(
             _user!.name,
             textAlign: TextAlign.right,
