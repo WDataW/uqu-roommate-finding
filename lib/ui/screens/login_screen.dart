@@ -44,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (!succeeded || !mounted) return;
 
-    Navigator.pushNamedAndRemoveUntil(context, '/listings', (route) => false);
+    Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
   }
 
   @override
