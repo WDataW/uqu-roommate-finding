@@ -34,7 +34,7 @@ class GenderSelector extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: isSelected ? Colors.white : Colors.transparent,
+            color: isSelected ? Colors.white : const Color.fromARGB(0, 255, 255, 255),
             borderRadius: BorderRadius.circular(smallRadius),
           ),
           child: Text(
