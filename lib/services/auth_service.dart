@@ -42,7 +42,7 @@ Future<String?> logIn(String emailAddress, String password) async {
     );
     return null;
   } on FirebaseAuthException catch (e) {
-    return switch (e.message) {
+    return switch (e.code) {
       'invalid-credential' ||
       'user-not-found' ||
       'wrong-password' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
