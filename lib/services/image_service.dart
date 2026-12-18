@@ -94,3 +94,11 @@ Future<String?> fetchThumbnailUrl({required String userId}) async {
       .getDownloadURL();
   return url;
 }
+
+Future<void> deleteImages({required String userId}) async {
+  final folder = FirebaseStorage.instance.ref().child('images/$userId');
+  final result = await folder.listAll();
+  for (final item in result.items) {
+    await item.delete();
+  }
+}

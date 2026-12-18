@@ -3,9 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:roommateapp/ui/widgets/labeled_input.dart';
 
-Future<void> show(WidgetTester tester, Widget child) => tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: child)),
-    );
+Future<void> show(WidgetTester tester, Widget child) =>
+    tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
 
 TextField field(WidgetTester tester) =>
     tester.widget<TextField>(find.byType(TextField));
@@ -49,13 +48,19 @@ void main() {
 
   group('المطلوب ٤: كل نوع يطلع بالشكل المناسب', () {
     testWidgets('emailAddress: كيبورد إيميل', (tester) async {
-      await show(tester, const LabeledInput(label: 'البريد', type: 'emailAddress'));
+      await show(
+        tester,
+        const LabeledInput(label: 'البريد', type: 'emailAddress'),
+      );
       expect(field(tester).keyboardType, TextInputType.emailAddress);
       expect(field(tester).obscureText, isFalse);
     });
 
     testWidgets('password: مخفي، وزر العين يظهره', (tester) async {
-      await show(tester, const LabeledInput(label: 'كلمة المرور', type: 'password'));
+      await show(
+        tester,
+        const LabeledInput(label: 'كلمة المرور', type: 'password'),
+      );
       expect(field(tester).obscureText, isTrue);
 
       await tester.tap(find.byIcon(Icons.visibility_outlined));
@@ -73,7 +78,11 @@ void main() {
       final controller = TextEditingController();
       await show(
         tester,
-        LabeledInput(label: 'الجوال', type: 'phoneNumber', controller: controller),
+        LabeledInput(
+          label: 'الجوال',
+          type: 'phoneNumber',
+          controller: controller,
+        ),
       );
       expect(field(tester).keyboardType, TextInputType.phone);
 

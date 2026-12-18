@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -59,9 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        return DeleteListingPopup(
-          onConfirm: () => _confirmDelete(listing),
-        );
+        return DeleteListingPopup(onConfirm: () => _confirmDelete(listing));
       },
     );
   }
@@ -73,9 +70,8 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
 
     if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
       return;
     }
 
@@ -90,10 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return FutureBuilder<Listing?>(
       future: _listing,
       builder: (context, snapshot) {
-        return AppPage(
-          headingText: 'سكني',
-          child: _body(snapshot),
-        );
+        return AppPage(headingText: 'سكني', child: _body(snapshot));
       },
     );
   }
@@ -107,9 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (snapshot.hasError) {
       return const Center(
-        child: SecondaryText(
-          text: 'تعذر تحميل بيانات السكن، حاول مرة أخرى',
-        ),
+        child: SecondaryText(text: 'تعذر تحميل بيانات السكن، حاول مرة أخرى'),
       );
     }
 
@@ -131,15 +122,11 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-  child: CircledIcon(icon: Icons.home_outlined),
-),
+            Center(child: CircledIcon(icon: Icons.home_outlined)),
 
             const SizedBox(height: mediumSpacing),
 
-            const SecondaryHeading(
-              text: 'ليس لديك إعلان بعد',
-            ),
+            const SecondaryHeading(text: 'ليس لديك إعلان بعد'),
 
             const SizedBox(height: smallPadding),
 
@@ -159,10 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const Text(
               'إعلان واحد لكل مستخدم',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                color: secondaryTextColor,
-              ),
+              style: TextStyle(fontSize: 12, color: secondaryTextColor),
             ),
           ],
         ),
