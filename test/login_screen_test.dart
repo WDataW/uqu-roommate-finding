@@ -13,9 +13,8 @@ void main() {
     return result;
   }
 
-  Future<void> show(WidgetTester tester) => tester.pumpWidget(
-        MaterialApp(home: LoginScreen(onLogIn: fakeLogIn)),
-      );
+  Future<void> show(WidgetTester tester) =>
+      tester.pumpWidget(MaterialApp(home: LoginScreen(onLogIn: fakeLogIn)));
 
   Future<void> fill(WidgetTester tester, String email, String password) async {
     final fields = find.byType(TextFormField);

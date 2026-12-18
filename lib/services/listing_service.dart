@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:roommateapp/models/listing.dart';
+import 'package:roommateapp/services/image_service.dart';
 
 Future<String?> createListing({required Listing listing}) async {
   try {
@@ -45,6 +46,7 @@ Future<String?> updateListing({required Listing listing}) async {
 Future<String?> deleteListing({required String id}) async {
   try {
     await FirebaseFirestore.instance.collection('listings').doc(id).delete();
+    deleteImages(userId: id); // the listing ID is the owner's user ID
     return null;
   } on FirebaseException catch (e) {
     return 'تعذر حذف الإعلان';

@@ -5,7 +5,6 @@ const _sharedBranches = {
   'adham': 'أضم',
 };
 
-// gender -> url key -> Arabic name
 const branches = {
   'male': {
     'abidiyah': 'مكة المكرمة - العابدية',

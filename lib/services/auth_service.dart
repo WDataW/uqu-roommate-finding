@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:roommateapp/models/app_user.dart';
 import 'package:roommateapp/services/user_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<String?> register({
   required String emailAddress,
@@ -58,6 +59,8 @@ Future<String?> logIn(String emailAddress, String password) async {
 
 Future<String?> logOut() async {
   try {
+    final prefs = SharedPreferencesAsync();
+    await prefs.remove('lastSearch');
     await FirebaseAuth.instance.signOut();
     return null;
   } catch (_) {

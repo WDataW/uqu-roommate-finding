@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -80,14 +79,14 @@ class _FullWidthButtonState extends State<FullWidthButton> {
     final background = widget._isSecondary
         ? containerColor
         : widget._isDanger
-            ? dangerColor
-            : primaryColor;
+        ? dangerColor
+        : primaryColor;
 
     final foreground = !widget._isSecondary
         ? containerColor
         : widget._isDanger
-            ? dangerColor
-            : Colors.black;
+        ? dangerColor
+        : Colors.black;
 
     return SizedBox(
       width: double.infinity,
@@ -101,9 +100,7 @@ class _FullWidthButtonState extends State<FullWidthButton> {
             borderRadius: BorderRadius.circular(smallRadius),
           ),
         ),
-        onPressed: widget.onTap == null || _loading
-            ? null
-            : _handleTap,
+        onPressed: widget.onTap == null || _loading ? null : _handleTap,
         child: _loading
             ? SizedBox.square(
                 dimension: 20,

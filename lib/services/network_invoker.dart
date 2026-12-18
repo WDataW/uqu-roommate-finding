@@ -1,4 +1,3 @@
-
 // runs a service call that returns null on success or an error message
 import 'package:roommateapp/services/alert_service.dart';
 
